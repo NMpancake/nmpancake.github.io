@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus | 前卫程序员博客</title>
+    <script src="https://image.uc.cn/s/uae/g/3n/mos-production/fontawesome-free-7.1.0-web/js/all.min.js"></script>
+    <script src="https://image.uc.cn/s/uae/g/3n/mos-production/0915/echarts.min.js"></script>
+    <script src="https://image.uc.cn/s/uae/g/3n/mos-production/0915/3.4.17.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+        
+        :root {
+            --bg-body: #0a0a0f;
+            --text-main: #f0f2f5;
+            --accent-1: #0FED00;
+            --accent-2: #FF00FF;
+            --accent-3: #0066cc;
+            --accent-4: #FF8C00;
+            --accent-5: #C586C0;
+            --accent-6: #8A2BE2;
+            --accent-7: #FFFF00;
+            --card-bg: rgba(30, 30, 40, 0.8);
+            --gradient-bg: linear-gradient(135deg, #1a1d23, #0d1117);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        code, pre {
+            font-family: 'Fira Code', monospace;
+        }
+        
+        /* 自定义动画类 */
+        .custom-fade-in-up {
+            animation: customFadeInUp 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+            opacity: 0;
+        }
+        
+        @keyframes customFadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .custom-pulse-glow {
+            animation: customPulseGlow 2.5s infinite alternate;
+        }
+        
+        @keyframes customPulseGlow {
+            0% {
+                box-shadow: 0 0 10px rgba(15, 237, 0, 0.4);
+            }
+            100% {
+                box-shadow: 0 0 30px rgba(15, 237, 0, 0.8), 0 0 60px rgba(255, 0, 255, 0.4);
+            }
+        }
+        
+        .custom-float {
+            animation: customFloat 6s ease-in-out infinite;
+        }
+        
+        @keyframes customFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+        
+        .custom-rotate-slow {
+            animation: customRotate 20s linear infinite;
+        }
+        
+        @keyframes customRotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .custom-slide-in-left {
+            animation: customSlideInLeft 1s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+            opacity: 0;
+        }
+        
+        @keyframes customSlideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-80px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .custom-slide-in-right {
+            animation: customSlideInRight 1s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+            opacity: 0;
+        }
+        
+        @keyframes customSlideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(80px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .custom-hover-3d {
+            transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.5s;
+        }
+        
+        .custom-hover-3d:hover {
+            transform: translateY(-15px) rotateX(5deg) rotateY(5deg);
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.5);
+        }
+        
+        .custom-typing {
+            overflow: hidden;
+            border-right: 2px solid var(--accent-1);
+            white-space: nowrap;
+            animation: customTyping 3.5s steps(40, end), customBlink 0.75s step-end infinite;
+        }
+        
+        @keyframes customTyping {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes customBlink {
+            from, to { border-color: transparent }
+            50% { border-color: var(--accent-1) }
+        }
+        
+        /* 加载动画 */
+        .custom-loader {
+            width: 120px;
+            height: 120px;
+            position: relative;
+        }
+        
+        .custom-loader::before,
+        .custom-loader::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 8px solid transparent;
+            animation: customLoaderSpin 1.5s linear infinite;
+        }
+        
+        .custom-loader::before {
+            border-top-color: var(--accent-1);
+            border-bottom-color: var(--accent-1);
+        }
+        
+        .custom-loader::after {
+            border-left-color: var(--accent-2);
+            border-right-color: var(--accent-2);
+            animation-delay: 0.5s;
+        }
+        
+        @keyframes customLoaderSpin {
+            0% {
+                transform: rotate(0deg) scale(1);
+            }
+            50% {
+                transform: rotate(180deg) scale(1.2);
+            }
+            100% {
+                transform: rotate(360deg) scale(1);
+            }
+        }
+        
+        /* 粒子背景 */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        /* 波浪动画 */
+        .custom-wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%230066cc" fill-opacity="0.4" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') repeat-x;
+            animation: customWaveMove 20s linear infinite;
+        }
+        
+        @keyframes customWaveMove {
+            0% {
+                background-position-x: 0;
+            }
+            100% {
+                background-position-x: 1440px;
+            }
+        }
+        
+        /* 滚动动画触发类 */
+        .custom-animate-on-scroll {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .custom-animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* 卡片翻转效果 */
+        .custom-card-flip {
+            perspective: 1000px;
+        }
+        
+        .custom-card-flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        
+        .custom-card-flip:hover .custom-card-flip-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .custom-card-front, .custom-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .custom-card-back {
+            transform: rotateY(180deg);
+            background: var(--gradient-bg);
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .custom-typing {
+                font-size: 1.5rem;
+            }
+            
+            .custom-fade-in-up {
+                animation-duration: 0.8s;
+            }
+        }
+    </style>
+<script>
+!(function(j,a,g){j.__itrace_conf = {bid: 'kt40h0wl-koyh4af8',rel: '', uid: '63f695fe-3f96-4cc6-8b55-4b3f8895d815' ,  spa: true, plugins:['jserror','interface','perf','resource','flow','blank']};var b = a.createElement("script");var d = a.getElementsByTagName("script")[0];b.type = "text/javascript";b.crossorigin = true;b.async = true;b.onload = function(){j.__itrace && j.__itrace.setReady()};d.parentNode.insertBefore(b,d);b.src = g})(window, document, "https://g.alicdn.com/woodpeckerx/itrace-next/itrace.iife.js")
+</script>
+</head>
+<body>
+    <!-- 加载动画 -->
+    <div id="loading-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center" style="background: var(--gradient-bg);">
+        <div class="custom-loader mb-8"></div>
+        <h2 class="text-2xl font-bold text-white mb-2">初始化系统...</h2>
+        <div class="w-64 h-2 bg-gray-800 rounded-full overflow-hidden">
+            <div id="loading-bar" class="h-full" style="background: linear-gradient(90deg, var(--accent-1), var(--accent-2)); width: 0%; transition: width 2s ease;"></div>
+        </div>
+        <p class="mt-4 text-gray-400 font-mono text-sm">Nexus v2.0.1</p>
+    </div>
+    
+    <!-- 粒子背景 -->
+    <canvas id="particles-canvas"></canvas>
+    
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 left-0 w-full z-40 py-4 px-6 transition-all duration-500" id="main-nav">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 rounded-md flex items-center justify-center custom-pulse-glow" style="background: var(--accent-1);">
+                    <i class="fas fa-code text-black"></i>
+                </div>
+                <h1 class="text-2xl font-bold tracking-tighter">Nexus</h1>
+            </div>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-gray-300 hover:text-white font-medium transition-colors duration-300 relative group">
+                    <span>首页</span>
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-accent-1 to-accent-2 group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <a href="#about" class="text-gray-300 hover:text-white font-medium transition-colors duration-300 relative group">
+                    <span>关于</span>
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-accent-2 to-accent-4 group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <a href="#skills" class="text-gray-300 hover:text-white font-medium transition-colors duration-300 relative group">
+                    <span>技能</span>
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-accent-4 to-accent-3 group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <a href="#projects" class="text-gray-300 hover:text-white font-medium transition-colors duration-300 relative group">
+                    <span>项目</span>
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-accent-3 to-accent-1 group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <a href="#blog" class="text-gray-300 hover:text-white font-medium transition-colors duration-300 relative group">
+                    <span>博客</span>
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-accent-1 to-accent-6 group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <a href="#contact" class="text-gray-300 hover:text-white font-medium transition-colors duration-300 relative group">
+                    <span>联系</span>
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-accent-6 to-accent-2 group-hover:w-full transition-all duration-300"></span>
+                </a>
+            </div>
+            
+            <button id="theme-toggle" class="w-10 h-10 rounded-full flex items-center justify-center border border-gray-700 hover:border-accent-1 transition-colors duration-300">
+                <i class="fas fa-moon text-gray-300"></i>
+            </button>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="mobile-menu-btn" class="md:hidden w-10 h-10 flex flex-col justify-center items-center">
+                <span class="w-6 h-0.5 bg-gray-300 mb-1.5 transition-transform duration-300" id="bar1"></span>
+                <span class="w-6 h-0.5 bg-gray-300 mb-1.5 transition-opacity duration-300" id="bar2"></span>
+                <span class="w-6 h-0.5 bg-gray-300 transition-transform duration-300" id="bar3"></span>
+            </button>
+        </div>
+        
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="md:hidden absolute top-full left-0 w-full bg-gray-900 bg-opacity-95 backdrop-blur-lg py-4 px-6 shadow-xl transform -translate-y-2 opacity-0 pointer-events-none transition-all duration-500">
+            <div class="flex flex-col space-y-4">
+                <a href="#home" class="text-gray-300 hover:text-white font-medium py-2 border-b border-gray-800 hover:pl-4 transition-all duration-300">首页</a>
+                <a href="#about" class="text-gray-300 hover:text-white font-medium py-2 border-b border-gray-800 hover:pl-4 transition-all duration-300">关于</a>
+                <a href="#skills" class="text-gray-300 hover:text-white font-medium py-2 border-b border-gray-800 hover:pl-4 transition-all duration-300">技能</a>
+                <a href="#projects" class="text-gray-300 hover:text-white font-medium py-2 border-b border-gray-800 hover:pl-4 transition-all duration-300">项目</a>
+                <a href="#blog" class="text-gray-300 hover:text-white font-medium py-2 border-b border-gray-800 hover:pl-4 transition-all duration-300">博客</a>
+                <a href="#contact" class="text-gray-300 hover:text-white font-medium py-2 hover:pl-4 transition-all duration-300">联系</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 主内容 -->
+    <main>
+        <!-- Hero区域 -->
+        <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
+            <!-- 背景装饰元素 -->
+            <div class="absolute top-1/4 left-1/4 w-64 h-64 rounded-full opacity-10 custom-rotate-slow" style="background: radial-gradient(circle, var(--accent-1), transparent);"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full opacity-5 custom-rotate-slow" style="background: radial-gradient(circle, var(--accent-2), transparent); animation-direction: reverse; animation-duration: 30s;"></div>
+            
+            <div class="container mx-auto px-6 py-12 relative z-10">
+                <div class="max-w-4xl mx-auto text-center">
+                    <div class="inline-block px-4 py-2 rounded-full border border-gray-700 bg-gray-900 bg-opacity-50 mb-8 custom-fade-in-up">
+                        <span class="text-sm font-mono text-gray-300">Full Stack Developer & AI Enthusiast</span>
+                    </div>
+                    
+                    <h2 class="text-5xl md:text-7xl font-bold mb-6">
+                        <span class="block">Hello, World!</span>
+                        <span class="block mt-2 custom-typing" style="color: var(--accent-1);">I'm Alex Chen</span>
+                    </h2>
+                    
+                    <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto custom-slide-in-left" style="animation-delay: 0.5s;">
+                        一名热衷于创造数字体验的前端工程师，专注于探索Web动画、交互设计与前沿技术的交叉点。
+                    </p>
+                    
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <a href="#projects" class="px-8 py-3 rounded-full font-medium transition-all duration-500 custom-hover-3d" style="background: linear-gradient(135deg, var(--accent-1), var(--accent-3)); color: black;">
+                            <span class="flex items-center">
+                                <i class="fas fa-rocket mr-2"></i> 查看项目
+                            </span>
+                        </a>
+                        <a href="#contact" class="px-8 py-3 rounded-full font-medium border-2 transition-all duration-500 custom-hover-3d" style="border-color: var(--accent-2); color: var(--accent-2);">
+                            <span class="flex items-center">
+                                <i class="fas fa-paper-plane mr-2"></i> 联系我
+                            </span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 浮动代码元素 -->
+                <div class="absolute bottom-10 left-10 hidden md:block custom-float" style="animation-delay: 0.2s;">
+                    <div class="bg-gray-900 bg-opacity-70 backdrop-blur-sm p-4 rounded-lg border border-gray-800 w-64">
+                        <div class="flex items-center mb-2">
+                            <div class="w-3 h-3 rounded-full bg-red-500 mr-2"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500 mr-2"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500 mr-2"></div>
+                            <span class="text-xs text-gray-400 ml-auto">terminal.js</span>
+                        </div>
+                        <pre class="text-sm font-mono"><code style="color: var(--accent-5);">const</code> <code style="color: var(--accent-1);">createFuture</code> = () => {
+  <code style="color: var(--accent-5);">return</code> <code style="color: var(--accent-7);">"Code. Design. Animate."</code>;
+}</pre>
+                    </div>
+                </div>
+                
+                <div class="absolute bottom-10 right-10 hidden md:block custom-float" style="animation-delay: 1s;">
+                    <div class="bg-gray-900 bg-opacity-70 backdrop-blur-sm p-4 rounded-lg border border-gray-800 w-64">
+                        <div class="flex items-center mb-2">
+                            <div class="w-3 h-3 rounded-full bg-red-500 mr-2"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500 mr-2"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500 mr-2"></div>
+                            <span class="text-xs text-gray-400 ml-auto">animations.css</span>
+                        </div>
+                        <pre class="text-sm font-mono"><code style="color: var(--accent-5);">@keyframes</code> <code style="color: var(--accent-1);">innovation</code> {
+  <code style="color: var(--accent-5);">from</code> { transform: <code style="color: var(--accent-7);">scale(0.8)</code>; }
+  <code style="color: var(--accent-5);">to</code> { transform: <code style="color: var(--accent-7);">scale(1.2)</code>; }
+}</pre>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 向下滚动指示 -->
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2">
+                <a href="#about" class="flex flex-col items-center text-gray-400 hover:text-white transition-colors duration-300">
+                    <span class="mb-2">探索更多</span>
+                    <i class="fas fa-chevron-down animate-bounce"></i>
+                </a>
+            </div>
+        </section>
+        
+        <!-- 关于区域 -->
+        <section id="about" class="py-20 relative overflow-hidden">
+            <div class="custom-wave"></div>
+            
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="max-w-6xl mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl font-bold mb-4 custom-animate-on-scroll">
+                            <span class="text-white">关于</span>
+                            <span style="color: var(--accent-2);">我</span>
+                        </h2>
+                        <p class="text-gray-400 max-w-2xl mx-auto custom-animate-on-scroll" style="animation-delay: 0.2s;">
+                            在代码与设计之间寻找平衡点，创造既有技术深度又有视觉美感的数字体验。
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="custom-animate-on-scroll" style="animation-delay: 0.4s;">
+                            <div class="relative">
+                                <div class="w-full h-96 rounded-2xl overflow-hidden border-2 border-gray-800 custom-hover-3d">
+                                    <!-- 占位图片 -->
+                                    <div class="w-full h-full flex items-center justify-center" style="background: linear-gradient(135deg, #1a1d23, #2a2d35);">
+                                        <div class="text-center p-8">
+                                            <div class="w-32 h-32 rounded-full mx-auto mb-6 flex items-center justify-center border-4" style="border-color: var(--accent-1); background: rgba(15, 237, 0, 0.1);">
+                                                <i class="fas fa-user-ninja text-5xl" style="color: var(--accent-1);"></i>
+                                            </div>
+                                            <h3 class="text-2xl font-bold mb-2">Alex Chen</h3>
+                                            <p class="text-gray-400">全栈开发者 & 动画爱好者</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 浮动装饰元素 -->
+                                <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full flex items-center justify-center border border-gray-700 bg-gray-900 bg-opacity-80 custom-float" style="animation-delay: 0.5s;">
+                                    <i class="fas fa-code text-2xl" style="color: var(--accent-3);"></i>
+                                </div>
+                                <div class="absolute -bottom-6 -left-6 w-20 h-20 rounded-full flex items-center justify-center border border-gray-700 bg-gray-900 bg-opacity-80 custom-float" style="animation-delay: 1s;">
+                                    <i class="fas fa-palette text-xl" style="color: var(--accent-2);"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="custom-animate-on-scroll" style="animation-delay: 0.6s;">
+                            <h3 class="text-2xl font-bold mb-6" style="color: var(--accent-4);">创造未来体验</h3>
+                            <p class="text-gray-300 mb-6">
+                                我是一名专注于现代Web技术的前端开发者，拥有6年构建高性能、可视化应用的经验。我的热情在于将复杂的技术概念转化为直观、美观的用户界面。
+                            </p>
+                            
+                            <div class="space-y-4 mb-8">
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center mr-4 mt-1" style="background: rgba(0, 102, 204, 0.2);">
+                                        <i class="fas fa-bolt" style="color: var(--accent-3);"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg mb-1">高性能动画</h4>
+                                        <p class="text-gray-400">专注于使用GPU加速和性能优化的动画技术，确保流畅的60fps体验。</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center mr-4 mt-1" style="background: rgba(255, 0, 255, 0.2);">
+                                        <i class="fas fa-eye" style="color: var(--accent-2);"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg mb-1">大胆视觉设计</h4>
+                                        <p class="text-gray-400">采用高对比度、冲突配色方案，创造令人难忘的视觉冲击。</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center mr-4 mt-1" style="background: rgba(255, 140, 0, 0.2);">
+                                        <i class="fas fa-cogs" style="color: var(--accent-4);"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg mb-1">前沿技术栈</h4>
+                                        <p class="text-gray-400">使用Astro、Next.js、Tailwind CSS等现代工具构建可维护的应用程序。</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex flex-wrap gap-4">
+                                <a href="#projects" class="px-6 py-2 rounded-full border font-medium transition-all duration-300 hover:scale-105" style="border-color: var(--accent-1); color: var(--accent-1);">
+                                    查看项目
+                                </a>
+                                <a href="#contact" class="px-6 py-2 rounded-full font-medium transition-all duration-300 hover:scale-105" style="background: var(--accent-2); color: black;">
+                                    联系我
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 技能区域 -->
+        <section id="skills" class="py-20 bg-gray-900 bg-opacity-50">
+            <div class="container mx-auto px-6">
+                <div class="max-w-6xl mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl font-bold mb-4 custom-animate-on-scroll">
+                            <span class="text-white">技术</span>
+                            <span style="color: var(--accent-3);">栈</span>
+                        </h2>
+                        <p class="text-gray-400 max-w-2xl mx-auto custom-animate-on-scroll" style="animation-delay: 0.2s;">
+                            掌握从界面到基础设施的全栈技术，特别专注于创造卓越的用户体验。
+                        </p>
+                    </div>
+                    
+                    <!-- 技能图表 -->
+                    <div class="mb-16 custom-animate-on-scroll" style="animation-delay: 0.4s;">
+                        <div class="bg-gray-900 bg-opacity-70 backdrop-blur-sm rounded-2xl p-6 border border-gray-800 custom-hover-3d">
+                            <h3 class="text-2xl font-bold mb-6 flex items-center">
+                                <i class="fas fa-chart-line mr-3" style="color: var(--accent-1);"></i>
+                                技能熟练度
+                            </h3>
+                            <div id="skills-chart" class="h-80"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 技能卡片 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- 前端开发 -->
+                        <div class="custom-card-flip custom-animate-on-scroll" style="animation-delay: 0.2s;">
+                            <div class="custom-card-flip-inner h-64">
+                                <div class="custom-card-front bg-gray-900 bg-opacity-70 backdrop-blur-sm rounded-2xl p-6 border border-gray-800 flex flex-col justify-center items-center text-center">
+                                    <div class="w-16 h-16 rounded-full flex items-center justify-center mb-4" style="background: rgba(0, 102, 204, 0.2);">
+                                        <i class="fas fa-code text-2xl" style="color: var(--accent-3);"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold mb-2">前端开发</h3>
+                                    <p class="text-gray-400 text-sm">React, Vue, TypeScript</p>
+                                    <div class="mt-4 w-12 h-1 rounded-full" style="background: linear-gradient(90deg, var(--accent-3), var(--accent-1));"></div>
+                                </div>
+                                <div class="custom-card-back p-6 flex flex-col justify-center">
+                                    <h3 class="text-xl font-bold mb-4" style="color: var(--accent-3);">前端技术</h3>
+                                    <ul class="space-y-2 text-sm">
+                                        <li class="flex items-center">
+                                            <i class="fas fa-check mr-2" style="color: var(--accent-1);"></i>
+                                            React & Next.js
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-check mr-2" style="color: var(--accent-1);"></i>
+                                            Vue & Nuxt.js
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-check mr-2" style="color: var(--accent-1);"></i>
+                                            TypeScript
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-check mr-2" style="color: var(--accent-1);"></i>
+                                            Tailwind CSS
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-check mr-2" style="color: var(--accent-1);"></i>
+                                            WebGL & Canvas
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 动画与交互 -->
+                        <div class="custom-card-flip custom-animate-on-scroll" style="animation-delay: 0.4s;">
+                            <div class="custom-card-flip-inner h-64">
+                                <div class="custom-card-front bg-gray-900 bg-opacity-70 backdrop-blur-sm rounded-2xl p-6 border border-gray-800 flex flex-col justify-center items-center text-center">
+                                    <div class="w-16 h-16 rounded-full flex items-center justify-center mb-4" style="background: rgba(255, 0, 255, 0.2);">
+                                        <i class="fas fa-film text-2xl" style="color: var(--accent-2);"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold mb-2">动画与交互</h3>
+                                    <p class="text-gray-400 text-sm">GSAP, Framer Motion</p>
+                                    <div class="mt-4 w-12 h-1 rounded-full" style="background: linear-gradient(90deg, var(--accent-2), var(--accent-4));"></div>
+                                </div>
+                                <div class="custom-card-back p-6 flex flex-col justify-center">
+                                    <h3 class="text-xl font-bold mb-4" style="color: var(--accent-2);">动画技术</h3>
+                                    <ul class="space-y-2 text-sm">
+                                        <li class="flex items-center">
+                                            <i class="fas fa-check mr-2" style="color: var(--accent-1);"></i>
+                                            GSAP 高级动画
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-check mr-2" style="color: var(--accent-1);"></i>
+                                            Framer Motion
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-check mr-2" style="color: var(--accent-1);"></i>
+                                            CSS 3D 变换
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-check mr-2" style="color: var(--accent-1);"></i>
+                                            Canvas 粒子系统
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-check mr-2" style="color: var(--accent-1);"></i>
+                                            WebGL 基础
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 后端与数据库 -->
+                        <div class="custom-card-flip custom-animate-on-scroll" style="animation-delay: 0.6s;">
+                            <div class="custom-card-flip-inner h-64">
+                                <div class="custom-card-front bg-gray-900 bg-opacity-70 backdrop-blur-sm rounded-2xl p-6 border border-gray-800 flex flex-col justify-center items-center text-center">
+                                    <div class="w-16 h-16 rounded-full flex items-center justify-center mb-4" style="background: rgba(255, 140, 0, 0.2);">
+                                        <i class="fas fa-server text-2xl" style="color: var(--accent-4);"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold mb-2">后端与数据库</h3>
+                                    <p class="text-gray-400 text-sm">Node.js, MongoDB</p>
+                                    <div class="mt-4 w-12 h-1 rounded-full" style="background: linear-gradient(90deg, var(--accent-4), var(--accent-3));"></div>
+                                </div>
+                                <div class="custom-card-back p-6 flex flex-col justify-center">
+                                    <h3 class="text-xl font-bold mb-4" style="color: var(--accent-4);">后端技术</h3>
+                                    <ul class="space-y-2 text-sm">
+                                        <li class="flex items-center">
+                                            <i class="fas fa-check mr-2" style="color: var(--accent-1);"></i>
+                                            Node.js & Express
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-check mr-2" style="color: var(--accent-1);"></i>
+                                            MongoDB & Mongoose
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-check mr-2" style="color: var(--accent-1);"></i>
+                                            REST & GraphQL API
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-check mr-2" style="color: var(--accent-1);"></i>
+                                            Redis 缓存
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-check mr-2" style="color: var(--accent-1);"></i>
+                                            认证与授权
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 工具与部署 -->
+                        <div class="custom-card-flip custom-animate-on-scroll" style="animation-delay: 0.8s;">
+                            <div class="custom-card-flip-inner h-64">
+                                <div class="custom-card-front bg-gray-900 bg-opacity-70 backdrop-blur-sm rounded-2xl p-6 border border-gray-800 flex flex-col justify-center items-center text-center">
+                                    <div class="w-16 h-16 rounded-full flex items-center justify-center mb-4" style="background: rgba(139, 0, 255, 0.2);">
+                                        <i class="fas fa-tools text-2xl" style="color: var(--accent-6);"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold mb-2">工具与部署</h3>
+                                    <p class="text-gray-400 text-sm">Docker, AWS, Git</p>
+                                    <div class="mt-4 w-12 h-1 rounded-full" style="background: linear-gradient(90deg, var(--accent-6), var(--accent-2));"></div>
+                                </div>
+                                <div class="custom-card-back p-6 flex flex-col justify-center">
+                                    <h3 class="text-xl font-bold mb-4" style="color: var(--accent-6);">开发工具</h3>
+                                    <ul class="space-y-2 text-sm">
+                                        <li class="flex items-center">
+                                            <i class="fas fa-check mr-2" style="color: var(--accent-1);"></i>
+                                            Git & GitHub Actions
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-check mr-2" style="color: var(--accent-1);"></i>
+                                            Docker & Kubernetes
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-check mr-2" style="color: var(--accent-1);"></i>
+                                            AWS & Vercel 部署
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-check mr-2" style="color: var(--accent-1);"></i>
+                                            CI/CD 流水线
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-check mr-2" style="color: var(--accent-1);"></i>
+                                            Webpack & Vite
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 项目区域 -->
+        <section id="projects" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="max-w-6xl mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl font-bold mb-4 custom-animate-on-scroll">
+                            <span class="text-white">精选</span>
+                            <span style="color: var(--accent-4);">项目</span>
+                        </h2>
+                        <p class="text-gray-400 max-w-2xl mx-auto custom-animate-on-scroll" style="animation-delay: 0.2s;">
+                            探索我最近创建的创新项目，每个都融入了独特的动画和交互设计。
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- 项目1 -->
+                        <div class="custom-animate-on-scroll custom-hover-3d" style="animation-delay: 0.2s;">
+                            <div class="bg-gray-900 bg-opacity-70 backdrop-blur-sm rounded-2xl overflow-hidden border border-gray-800 h-full">
+                                <div class="h-48 overflow-hidden relative">
+                                    <div class="w-full h-full flex items-center justify-center" style="background: linear-gradient(135deg, rgba(15, 237, 0, 0.1), rgba(0, 102, 204, 0.2));">
+                                        <i class="fas fa-atom text-6xl" style="color: var(--accent-1);"></i>
+                                    </div>
+                                    <div class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-1); color: black;">NEW</div>
+                                </div>
+                                <div class="p-6">
+                                    <h3 class="text-xl font-bold mb-2">NeoAnimation Studio</h3>
+                                    <p class="text-gray-400 mb-4">基于WebGL的交互式动画创作平台，支持实时预览和代码导出。</p>
+                                    <div class="flex flex-wrap gap-2 mb-6">
+                                        <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(0, 102, 204, 0.2); color: var(--accent-3);">WebGL</span>
+                                        <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(255, 0, 255, 0.2); color: var(--accent-2);">React</span>
+                                        <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(255, 140, 0, 0.2); color: var(--accent-4);">Three.js</span>
+                                    </div>
+                                    <a href="#" class="inline-flex items-center text-sm font-medium" style="color: var(--accent-1);">
+                                        <span>查看详情</span>
+                                        <i class="fas fa-arrow-right ml-2"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 项目2 -->
+                        <div class="custom-animate-on-scroll custom-hover-3d" style="animation-delay: 0.4s;">
+                            <div class="bg-gray-900 bg-opacity-70 backdrop-blur-sm rounded-2xl overflow-hidden border border-gray-800 h-full">
+                                <div class="h-48 overflow-hidden relative">
+                                    <div class="w-full h-full flex items-center justify-center" style="background: linear-gradient(135deg, rgba(255, 0, 255, 0.1), rgba(139, 0, 255, 0.2));">
+                                        <i class="fas fa-wave-square text-6xl" style="color: var(--accent-2);"></i>
+                                    </div>
+                                </div>
+                                <div class="p-6">
+                                    <h3 class="text-xl font-bold mb-2">CodeFlow Visualizer</h3>
+                                    <p class="text-gray-400 mb-4">JavaScript代码执行可视化工具，使用动画展示程序运行流程。</p>
+                                    <div class="flex flex-wrap gap-2 mb-6">
+                                        <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(255, 0, 255, 0.2); color: var(--accent-2);">Vue.js</span>
+                                        <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(197, 134, 192, 0.2); color: var(--accent-5);">D3.js</span>
+                                        <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(255, 255, 0, 0.2); color: var(--accent-7);">TypeScript</span>
+                                    </div>
+                                    <a href="#" class="inline-flex items-center text-sm font-medium" style="color: var(--accent-2);">
+                                        <span>查看详情</span>
+                                        <i class="fas fa-arrow-right ml-2"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 项目3 -->
+                        <div class="custom-animate-on-scroll custom-hover-3d" style="animation-delay: 0.6s;">
+                            <div class="bg-gray-900 bg-opacity-70 backdrop-blur-sm rounded-2xl overflow-hidden border border-gray-800 h-full">
+                                <div class="h-48 overflow-hidden relative">
+                                    <div class="w-full h-full flex items-center justify-center" style="background: linear-gradient(135deg, rgba(255, 140, 0, 0.1), rgba(197, 134, 192, 0.2));">
+                                        <i class="fas fa-palette text-6xl" style="color: var(--accent-4);"></i>
+                                    </div>
+                                </div>
+                                <div class="p-6">
+                                    <h3 class="text-xl font-bold mb-2">ColorConflict Generator</h3>
+                                    <p class="text-gray-400 mb-4">生成大胆冲突配色方案的AI工具，基于色彩理论和设计原则。</p>
+                                    <div class="flex flex-wrap gap-2 mb-6">
+                                        <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(255, 140, 0, 0.2); color: var(--accent-4);">Next.js</span>
+                                        <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(15, 237, 0, 0.2); color: var(--accent-1);">Tailwind</span>
+                                        <span class="px-3 py-1 rounded-full text-xs" style="background: rgba(0, 102, 204, 0.2); color: var(--accent-3);">OpenAI API</span>
+                                    </div>
+                                    <a href="#" class="inline-flex items-center text-sm font-medium" style="color: var(--accent-4);">
+                                        <span>查看详情</span>
+                                        <i class="fas fa-arrow-right ml-2"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 博客区域 -->
+        <section id="blog" class="py-20 bg-gray-900 bg-opacity-50">
+            <div class="container mx-auto px-6">
+                <div class="max-w-6xl mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl font-bold mb-4 custom-animate-on-scroll">
+                            <span class="text-white">最新</span>
+                            <span style="color: var(--accent-1);">文章</span>
+                        </h2>
+                        <p class="text-gray-400 max-w-2xl mx-auto custom-animate-on-scroll" style="animation-delay: 0.2s;">
+                            分享关于Web动画、性能优化和前沿技术的深度见解。
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- 文章1 -->
+                        <div class="custom-animate-on-scroll custom-hover-3d" style="animation-delay: 0.2s;">
+                            <div class="bg-gray-900 bg-opacity-70 backdrop-blur-sm rounded-2xl overflow-hidden border border-gray-800 h-full flex flex-col">
+                                <div class="p-6 flex-grow">
+                                    <div class="flex items-center mb-4">
+                                        <div class="px-3 py-1 rounded-full text-xs font-medium mr-4" style="background: rgba(15, 237, 0, 0.2); color: var(--accent-1);">动画</div>
+                                        <span class="text-gray-500 text-sm">2026-03-05</span>
+                                    </div>
+                                    <h3 class="text-xl font-bold mb-3">创造60fps Web动画的终极指南</h3>
+                                    <p class="text-gray-400 mb-6">探索如何使用GPU加速、will-change属性和性能优化技术创建丝般流畅的Web动画。</p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <div class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center mr-3">
+                                                <i class="fas fa-user" style="color: var(--accent-1);"></i>
+                                            </div>
+                                            <span class="text-sm">Alex Chen</span>
+                                        </div>
+                                        <span class="text-gray-500 text-sm">12分钟阅读</span>
+                                    </div>
+                                </div>
+                                <div class="px-6 py-4 border-t border-gray-800">
+                                    <a href="#" class="inline-flex items-center text-sm font-medium" style="color: var(--accent-1);">
+                                        <span>阅读全文</span>
+                                        <i class="fas fa-arrow-right ml-2"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 文章2 -->
+                        <div class="custom-animate-on-scroll custom-hover-3d" style="animation-delay: 0.4s;">
+                            <div class="bg-gray-900 bg-opacity-70 backdrop-blur-sm rounded-2xl overflow-hidden border border-gray-800 h-full flex flex-col">
+                                <div class="p-6 flex-grow">
+                                    <div class="flex items-center mb-4">
+                                        <div class="px-3 py-1 rounded-full text-xs font-medium mr-4" style="background: rgba(255, 0, 255, 0.2); color: var(--accent-2);">设计</div>
+                                        <span class="text-gray-500 text-sm">2026-02-28</span>
+                                    </div>
+                                    <h3 class="text-xl font-bold mb-3">黑色背景下的冲突配色策略</h3>
+                                    <p class="text-gray-400 mb-6">如何在深色界面中有效使用高对比度冲突色，同时保持视觉舒适度和可读性。</p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <div class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center mr-3">
+                                                <i class="fas fa-user" style="color: var(--accent-1);"></i>
+                                            </div>
+                                            <span class="text-sm">Alex Chen</span>
+                                        </div>
+                                        <span class="text-gray-500 text-sm">8分钟阅读</span>
+                                    </div>
+                                </div>
+                                <div class="px-6 py-4 border-t border-gray-800">
+                                    <a href="#" class="inline-flex items-center text-sm font-medium" style="color: var(--accent-2);">
+                                        <span>阅读全文</span>
+                                        <i class="fas fa-arrow-right ml-2"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 文章3 -->
+                        <div class="custom-animate-on-scroll custom-hover-3d" style="animation-delay: 0.6s;">
+                            <div class="bg-gray-900 bg-opacity-70 backdrop-blur-sm rounded-2xl overflow-hidden border border-gray-800 h-full flex flex-col">
+                                <div class="p-6 flex-grow">
+                                    <div class="flex items-center mb-4">
+                                        <div class="px-3 py-1 rounded-full text-xs font-medium mr-4" style="background: rgba(0, 102, 204, 0.2); color: var(--accent-3);">技术</div>
+                                        <span class="text-gray-500 text-sm">2026-02-15</span>
+                                    </div>
+                                    <h3 class="text-xl font-bold mb-3">使用Canvas构建高性能粒子系统</h3>
+                                    <p class="text-gray-400 mb-6">深入探讨如何优化Canvas粒子动画，实现成千上万个粒子的流畅运动，而不影响页面性能。</p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <div class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center mr-3">
+                                                <i class="fas fa-user" style="color: var(--accent-1);"></i>
+                                            </div>
+                                            <span class="text-sm">Alex Chen</span>
+                                        </div>
+                                        <span class="text-gray-500 text-sm">15分钟阅读</span>
+                                    </div>
+                                </div>
+                                <div class="px-6 py-4 border-t border-gray-800">
+                                    <a href="#" class="inline-flex items-center text-sm font-medium" style="color: var(--accent-3);">
+                                        <span>阅读全文</span>
+                                        <i class="fas fa-arrow-right ml-2"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 联系区域 -->
+        <section id="contact" class="py-20 relative overflow-hidden">
+            <div class="container mx-auto px-6">
+                <div class="max-w-6xl mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl font-bold mb-4 custom-animate-on-scroll">
+                            <span class="text-white">联系</span>
+                            <span style="color: var(--accent-2);">我</span>
+                        </h2>
+                        <p class="text-gray-400 max-w-2xl mx-auto custom-animate-on-scroll" style="animation-delay: 0.2s;">
+                            有兴趣合作或只是聊聊技术？随时与我联系。
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        <div class="custom-animate-on-scroll" style="animation-delay: 0.4s;">
+                            <h3 class="text-2xl font-bold mb-8">发送消息</h3>
+                            
+                            <form id="contact-form" class="space-y-6">
+                                <div>
+                                    <label for="name" class="block text-gray-400 mb-2">姓名</label>
+                                    <input type="text" id="name" name="name" required class="w-full px-4 py-3 bg-gray-900 bg-opacity-70 border border-gray-800 rounded-lg focus:outline-none focus:border-accent-1 transition-colors duration-300" placeholder="输入您的姓名">
+                                </div>
+                                
+                                <div>
+                                    <label for="email" class="block text-gray-400 mb-2">邮箱</label>
+                                    <input type="email" id="email" name="email" required class="w-full px-4 py-3 bg-gray-900 bg-opacity-70 border border-gray-800 rounded-lg focus:outline-none focus:border-accent-2 transition-colors duration-300" placeholder="输入您的邮箱地址">
+                                </div>
+                                
+                                <div>
+                                    <label for="message" class="block text-gray-400 mb-2">消息</label>
+                                    <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 bg-gray-900 bg-opacity-70 border border-gray-800 rounded-lg focus:outline-none focus:border-accent-3 transition-colors duration-300" placeholder="输入您的消息..."></textarea>
+                                </div>
+                                
+                                <button type="submit" class="w-full px-6 py-4 rounded-lg font-bold transition-all duration-500 custom-hover-3d" style="background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: black;">
+                                    <span class="flex items-center justify-center">
+                                        <i class="fas fa-paper-plane mr-3"></i> 发送消息
+                                    </span>
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <div class="custom-animate-on-scroll" style="animation-delay: 0.6s;">
+                            <h3 class="text-2xl font-bold mb-8">联系信息</h3>
+                            
+                            <div class="space-y-6 mb-10">
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 rounded-lg flex-shrink-0 flex items-center justify-center mr-4" style="background: rgba(15, 237, 0, 0.2);">
+                                        <i class="fas fa-envelope text-xl" style="color: var(--accent-1);"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg mb-1">邮箱</h4>
+                                        <p class="text-gray-400">alex@nexus-dev.com</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 rounded-lg flex-shrink-0 flex items-center justify-center mr-4" style="background: rgba(255, 0, 255, 0.2);">
+                                        <i class="fas fa-map-marker-alt text-xl" style="color: var(--accent-2);"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg mb-1">位置</h4>
+                                        <p class="text-gray-400">上海, 中国</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 rounded-lg flex-shrink-0 flex items-center justify-center mr-4" style="background: rgba(0, 102, 204, 0.2);">
+                                        <i class="fas fa-clock text-xl" style="color: var(--accent-3);"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg mb-1">工作时间</h4>
+                                        <p class="text-gray-400">周一至周五: 9:00 - 18:00</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <h4 class="text-xl font-bold mb-6">社交媒体</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-12 h-12 rounded-full flex items-center justify-center border border-gray-800 hover:border-accent-1 transition-all duration-300 hover:scale-110" style="background: rgba(15, 237, 0, 0.1);">
+                                    <i class="fab fa-github" style="color: var(--accent-1);"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 rounded-full flex items-center justify-center border border-gray-800 hover:border-accent-2 transition-all duration-300 hover:scale-110" style="background: rgba(255, 0, 255, 0.1);">
+                                    <i class="fab fa-twitter" style="color: var(--accent-2);"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 rounded-full flex items-center justify-center border border-gray-800 hover:border-accent-3 transition-all duration-300 hover:scale-110" style="background: rgba(0, 102, 204, 0.1);">
+                                    <i class="fab fa-linkedin-in" style="color: var(--accent-3);"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 rounded-full flex items-center justify-center border border-gray-800 hover:border-accent-4 transition-all duration-300 hover:scale-110" style="background: rgba(255, 140, 0, 0.1);">
+                                    <i class="fab fa-codepen" style="color: var(--accent-4);"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- 页脚 -->
+    <footer class="py-10 border-t border-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background: var(--accent-1);">
+                            <i class="fas fa-code text-black"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold tracking-tighter">Nexus</h2>
+                    </div>
+                    <p class="text-gray-500 text-sm">© 2026 Alex Chen. 保留所有权利。</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#home" class="text-gray-500 hover:text-white transition-colors duration-300">首页</a>
+                    <a href="#projects" class="text-gray-500 hover:text-white transition-colors duration-300">项目</a>
+                    <a href="#blog" class="text-gray-500 hover:text-white transition-colors duration-300">博客</a>
+                    <a href="#contact" class="text-gray-500 hover:text-white transition-colors duration-300">联系</a>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-gray-900 text-center">
+                <p class="text-gray-500 text-sm">
+                    本内容由AI生成，可能存在错误或不准确之处。请在使用前自行核实信息的准确性。
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. 加载动画
+            const loadingScreen = document.getElementById('loading-screen');
+            const loadingBar = document.getElementById('loading-bar');
+            
+            // 模拟加载进度
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress > 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    
+                    // 加载完成后隐藏加载屏幕
+                    setTimeout(() => {
+                        loadingScreen.style.opacity = '0';
+                        loadingScreen.style.pointerEvents = 'none';
+                        setTimeout(() => {
+                            loadingScreen.style.display = 'none';
+                        }, 500);
+                    }, 300);
+                }
+                loadingBar.style.width = `${progress}%`;
+            }, 100);
+            
+            // 2. 初始化粒子背景
+            initParticles();
+            
+            // 3. 初始化技能图表
+            initSkillsChart();
+            
+            // 4. 滚动动画触发器
+            initScrollAnimations();
+            
+            // 5. 移动端菜单切换
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const bars = ['bar1', 'bar2', 'bar3'].map(id => document.getElementById(id));
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                const isOpen = mobileMenu.classList.contains('opacity-100');
+                
+                if (isOpen) {
+                    // 关闭菜单
+                    mobileMenu.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                    mobileMenu.classList.add('opacity-0', '-translate-y-2', 'pointer-events-none');
+                    
+                    // 恢复汉堡图标
+                    bars[0].style.transform = 'rotate(0deg) translateY(0)';
+                    bars[1].style.opacity = '1';
+                    bars[2].style.transform = 'rotate(0deg) translateY(0)';
+                } else {
+                    // 打开菜单
+                    mobileMenu.classList.remove('opacity-0', '-translate-y-2', 'pointer-events-none');
+                    mobileMenu.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                    
+                    // 转换为X图标
+                    bars[0].style.transform = 'rotate(45deg) translateY(8px)';
+                    bars[1].style.opacity = '0';
+                    bars[2].style.transform = 'rotate(-45deg) translateY(-8px)';
+                }
+            });
+            
+            // 6. 导航栏滚动效果
+            const nav = document.getElementById('main-nav');
+            let lastScrollY = window.scrollY;
+            
+            window.addEventListener('scroll', function() {
+                // 导航栏背景变化
+                if (window.scrollY > 100) {
+                    nav.style.backgroundColor = 'rgba(10, 10, 15, 0.9)';
+                    nav.style.backdropFilter = 'blur(10px)';
+                    nav.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.3)';
+                } else {
+                    nav.style.backgroundColor = 'transparent';
+                    nav.style.backdropFilter = 'none';
+                    nav.style.boxShadow = 'none';
+                }
+                
+                // 导航栏隐藏/显示逻辑
+                const currentScrollY = window.scrollY;
+                
+                if (currentScrollY > lastScrollY && currentScrollY > 200) {
+                    // 向下滚动，隐藏导航栏
+                    nav.style.transform = 'translateY(-100%)';
+                } else {
+                    // 向上滚动或接近顶部，显示导航栏
+                    nav.style.transform = 'translateY(0)';
+                }
+                
+                lastScrollY = currentScrollY;
+            });
+            
+            // 7. 联系表单提交
+            const contactForm = document.getElementById('contact-form');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // 获取表单数据
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+                
+                // 这里应该是实际的表单提交逻辑
+                // 模拟成功提交
+                const submitBtn = contactForm.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                
+                submitBtn.innerHTML = `
+                    <span class="flex items-center justify-center">
+                        <i class="fas fa-check mr-3"></i> 消息已发送！
+                    </span>
+                `;
+                submitBtn.style.background = 'linear-gradient(135deg, var(--accent-1), var(--accent-3))';
+                
+                // 重置表单
+                contactForm.reset();
+                
+                // 3秒后恢复按钮
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.style.background = 'linear-gradient(135deg, var(--accent-1), var(--accent-2))';
+                }, 3000);
+                
+                console.log(`表单提交: ${name}, ${email}, ${message}`);
+            });
+            
+            // 8. 主题切换（简单示例）
+            const themeToggle = document.getElementById('theme-toggle');
+            themeToggle.addEventListener('click', function() {
+                const icon = themeToggle.querySelector('i');
+                
+                if (icon.classList.contains('fa-moon')) {
+                    // 切换到亮色模式
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                    icon.style.color = '#FF8C00';
+                    
+                    // 这里应该切换整个页面的主题
+                    // 本示例中仅切换按钮样式
+                } else {
+                    // 切换回暗色模式
+                    icon.classList.remove('fa-sun');
+                    icon.classList.add('fa-moon');
+                    icon.style.color = '#d4d4d4';
+                }
+            });
+        });
+        
+        // 初始化粒子背景
+        function initParticles() {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // 设置画布尺寸
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            
+            // 粒子系统
+            const particles = [];
+            const particleCount = 80;
+            const colors = [
+                'rgba(15, 237, 0, 0.8)', // 荧光绿
+                'rgba(255, 0, 255, 0.8)', // 品红
+                'rgba(0, 102, 204, 0.8)', // 深蓝
+                'rgba(255, 140, 0, 0.8)', // 橙红
+                'rgba(197, 134, 192, 0.8)', // 紫红
+                'rgba(255, 255, 0, 0.8)'  // 明黄
+            ];
+            
+            // 创建粒子
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 3 + 1,
+                    speedX: Math.random() * 0.5 - 0.25,
+                    speedY: Math.random() * 0.5 - 0.25,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    opacity: Math.random() * 0.5 + 0.3
+                });
+            }
+            
+            // 绘制粒子
+            function drawParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // 绘制粒子
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    
+                    // 更新位置
+                    p.x += p.speedX;
+                    p.y += p.speedY;
+                    
+                    // 边界检查
+                    if (p.x > canvas.width) p.x = 0;
+                    if (p.x < 0) p.x = canvas.width;
+                    if (p.y > canvas.height) p.y = 0;
+                    if (p.y < 0) p.y = canvas.height;
+                    
+                    // 绘制粒子
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = p.opacity;
+                    ctx.fill();
+                    
+                    // 绘制粒子间的连线
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const distance = Math.sqrt((p.x - p2.x) ** 2 + (p.y - p2.y) ** 2);
+                        
+                        if (distance < 100) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = p.color;
+                            ctx.globalAlpha = 0.1 * (1 - distance / 100);
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(drawParticles);
+            }
+            
+            drawParticles();
+        }
+        
+        // 初始化技能图表
+        function initSkillsChart() {
+            const chartDom = document.getElementById('skills-chart');
+            const chart = echarts.init(chartDom);
+            
+            const option = {
+                tooltip: {
+                    trigger: 'axis',
+                    axisPointer: {
+                        type: 'shadow'
+                    },
+                    formatter: function(params) {
+                        return `${params[0].name}: ${params[0].value}%`;
+                    }
+                },
+                grid: {
+                    left: '3%',
+                    right: '4%',
+                    bottom: '3%',
+                    top: '3%',
+                    containLabel: true
+                },
+                xAxis: {
+                    type: 'value',
+                    max: 100,
+                    axisLabel: {
+                        color: '#999'
+                    },
+                    splitLine: {
+                        lineStyle: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        }
+                    }
+                },
+                yAxis: {
+                    type: 'category',
+                    data: ['React/Next.js', 'Vue/Nuxt.js', 'TypeScript', 'Tailwind CSS', 'Node.js', 'MongoDB', 'GSAP动画', 'WebGL/Three.js'],
+                    axisLabel: {
+                        color: '#ddd'
+                    }
+                },
+                series: [
+                    {
+                        name: '熟练度',
+                        type: 'bar',
+                        data: [92, 85, 90, 95, 80, 75, 88, 70],
+                        itemStyle: {
+                            color: function(params) {
+                                // 根据数值返回不同颜色
+                                const colors = [
+                                    'rgba(15, 237, 0, 0.8)',
+                                    'rgba(255, 0, 255, 0.8)',
+                                    'rgba(0, 102, 204, 0.8)',
+                                    'rgba(255, 140, 0, 0.8)',
+                                    'rgba(197, 134, 192, 0.8)',
+                                    'rgba(139, 0, 255, 0.8)',
+                                    'rgba(255, 255, 0, 0.8)',
+                                    'rgba(0, 237, 200, 0.8)'
+                                ];
+                                return colors[params.dataIndex % colors.length];
+                            },
+                            borderRadius: [0, 8, 8, 0]
+                        },
+                        label: {
+                            show: true,
+                            position: 'right',
+                            color: '#fff',
+                            formatter: '{c}%'
+                        }
+                    }
+                ]
+            };
+            
+            chart.setOption(option);
+            
+            // 响应窗口大小变化
+            window.addEventListener('resize', function() {
+                chart.resize();
+            });
+        }
+        
+        // 初始化滚动动画
+        function initScrollAnimations() {
+            const animatedElements = document.querySelectorAll('.custom-animate-on-scroll');
+            
+            // 检查元素是否在视口中
+            function checkScroll() {
+                animatedElements.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+                    
+                    // 如果元素在视口中
+                    if (rect.top <= windowHeight * 0.85 && rect.bottom >= 0) {
+                        el.classList.add('animated');
+                    }
+                });
+            }
+            
+            // 初始检查
+            checkScroll();
+            
+            // 滚动时检查
+            window.addEventListener('scroll', checkScroll);
+        }
+    </script>
+</body>
+</html>
